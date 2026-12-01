@@ -1,7 +1,7 @@
 /* ENERGÉTICOS SFV · Cache de recursos propios, network-first y versionada. */
 const PREFIX='energeticos-solicitud-';
-const CACHE=PREFIX+'v2-auditoria';
-const ASSETS=['solicitud.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png'];
+const CACHE=PREFIX+'v3-contacto-ryc';
+const ASSETS=['solicitud.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','comercial/red-comercial.js'];
 const SCOPE=new URL(self.registration.scope);
 function ownRequest(req){
  const u=new URL(req.url);
