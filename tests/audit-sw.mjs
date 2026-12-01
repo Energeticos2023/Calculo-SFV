@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const code=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
 const handlers={},deletes=[],saved=[];
 const caches={
- keys: async()=>["energeticos-solicitud-v1","energeticos-solicitud-v2-auditoria","tecgo-other","foreign-solicitud-v999","energeticos-termas-third-party","Yacusol-app-private-cache"],
+ keys: async()=>["energeticos-solicitud-v1","energeticos-solicitud-v2-auditoria","energeticos-solicitud-v3-contacto-ryc","tecgo-other","foreign-solicitud-v999","energeticos-termas-third-party","Yacusol-app-private-cache"],
  delete:async(name)=>{deletes.push(name);return true},
  open:async()=>({
   addAll:async()=>{},
@@ -21,7 +21,7 @@ let completion;
 handlers.activate({waitUntil:x=>completion=x});
 await completion;
 assert(deletes.includes("energeticos-solicitud-v1"),"No eliminó cache vieja propia");
-assert(!deletes.some(x=>x!=="energeticos-solicitud-v1"),"Borró caché de otra app: "+JSON.stringify(deletes));
+assert.deepEqual(deletes,["energeticos-solicitud-v1","energeticos-solicitud-v2-auditoria"],"Solo deben borrarse las versiones propias anteriores");
 function request(url){
  let respond,wait;
  const input={url,method:"GET",credentials:"same-origin"};
